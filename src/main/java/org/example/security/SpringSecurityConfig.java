@@ -47,6 +47,11 @@ public class SpringSecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/usuario/register", "/api/v1/usuario").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/usuario/me").authenticated()
                         .requestMatchers(HttpMethod.PUT, "/api/v1/usuario/me").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/usuario", "/api/v1/usuario/{id}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/ordenes/encargar").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/admin/dashboard").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/dashboard/reiniciar-periodo").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/admin/ordenes/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/v1/users").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/Productos", "/api/v1/Productos/{id}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/products", "/api/v1/products/{id}").permitAll()
@@ -71,7 +76,7 @@ public class SpringSecurityConfig {
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOriginPatterns(Arrays.asList("*"));
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept"));
         configuration.setAllowCredentials(true);
 
